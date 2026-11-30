@@ -1,1 +1,1011 @@
-# Mihenk-Dekorasyon-Website
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mihenk Yapı & Dekorasyon. Darıca, Gebze ve Tuzla'da parke, süpürgelik, mobilya, dekorasyon ve tadilat uygulamaları.">
+  <title>MİHENK | Yapı & Dekorasyon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --dark: #211811;
+      --dark2: #302219;
+      --gold: #c49a58;
+      --gold-light: #dfbd83;
+      --cream: #f7f1e8;
+      --white: #fffdf9;
+      --text: #33271f;
+      --muted: #81766c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, 90%);
+      margin: auto;
+    }
+
+    /* ÜST MENÜ */
+
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      background: rgba(28, 20, 14, 0.88);
+      border-bottom: 1px solid rgba(220, 184, 124, 0.2);
+    }
+
+    .navbar {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+    }
+
+    .logo-symbol {
+      width: 42px;
+      height: 48px;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      transform: skewY(-5deg);
+    }
+
+    .logo-name {
+      font-family: "Playfair Display", serif;
+      font-size: 29px;
+      letter-spacing: 4px;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      color: #eee1cf;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-top: 7px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #f7f0e7;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      transition: color .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 12px 19px;
+      border-radius: 3px;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      color: white;
+      border: 0;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* ANA GÖRSEL */
+
+    .hero {
+      min-height: 720px;
+      height: 92vh;
+      max-height: 850px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(25,17,12,.94) 0%, rgba(25,17,12,.78) 38%, rgba(25,17,12,.12) 100%),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=90") center/cover;
+    }
+
+    .hero-content {
+      padding-top: 90px;
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(45px, 6vw, 76px);
+      line-height: 1.12;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      color: #e7ddd2;
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 500px;
+      margin-bottom: 34px;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #211811;
+      padding: 16px 27px;
+      font-weight: 700;
+      border-radius: 3px;
+      transition: .25s;
+    }
+
+    .primary-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-features {
+      display: flex;
+      gap: 35px;
+      margin-top: 65px;
+      flex-wrap: wrap;
+    }
+
+    .hero-feature {
+      border-left: 1px solid var(--gold);
+      padding-left: 15px;
+    }
+
+    .hero-feature strong {
+      display: block;
+      color: var(--gold-light);
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .hero-feature span {
+      font-size: 13px;
+      color: #eee2d5;
+    }
+
+    /* GENEL BÖLÜM */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+      color: #a77b3f;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(30px, 4vw, 45px);
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    /* HİZMETLER */
+
+    .services {
+      background: var(--cream);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 17px;
+    }
+
+    .service-card {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--dark);
+      color: white;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .75;
+      transition: transform .5s, opacity .5s;
+    }
+
+    .service-card:hover img {
+      transform: scale(1.08);
+      opacity: .5;
+    }
+
+    .service-card h3 {
+      position: absolute;
+      bottom: 22px;
+      left: 17px;
+      right: 17px;
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      z-index: 1;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(20,13,9,.9));
+    }
+
+    /* HAKKIMIZDA */
+
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-image {
+      height: 480px;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-text .eyebrow {
+      color: #a77b3f;
+    }
+
+    .about-text h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 42px;
+      line-height: 1.2;
+      margin-bottom: 22px;
+      color: var(--dark);
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 28px 0;
+    }
+
+    .about-point {
+      border-left: 2px solid var(--gold);
+      padding-left: 12px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* PROJELER */
+
+    .projects {
+      background: #eee6da;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: white;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .project-info {
+      padding: 22px;
+    }
+
+    .project-info span {
+      color: #a77b3f;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .project-info h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+      margin-top: 8px;
+    }
+
+    /* ÇALIŞMA BÖLGESİ */
+
+    .area {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .area h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+
+    .area p {
+      color: #d4c6b5;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .area-list {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .area-list span {
+      border: 1px solid rgba(196,154,88,.6);
+      padding: 13px 28px;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+
+    /* İLETİŞİM */
+
+    .contact {
+      background: var(--cream);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .contact-detail {
+      margin: 17px 0;
+      font-weight: 600;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 32px;
+      border-radius: 4px;
+      box-shadow: 0 10px 35px rgba(40,25,12,.06);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e3d9cc;
+      margin-bottom: 14px;
+      font: inherit;
+      background: #fffdf9;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ALT BİLGİ */
+
+    footer {
+      background: #170f0b;
+      color: #d8cabb;
+      padding: 35px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+      font-family: "Playfair Display", serif;
+      letter-spacing: 2px;
+      font-size: 21px;
+    }
+
+    footer p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 20;
+      background: #248b56;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 40px;
+      font-weight: 700;
+      box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    }
+
+    /* MOBİL */
+
+    @media (max-width: 950px) {
+      .nav-links {
+        gap: 15px;
+        font-size: 12px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .service-card {
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        min-height: 75px;
+      }
+
+      .logo-name {
+        font-size: 23px;
+      }
+
+      .logo-symbol {
+        width: 35px;
+        height: 40px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 15px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        min-height: 760px;
+        height: auto;
+        background-position: 58% center;
+      }
+
+      .hero-content {
+        padding-top: 120px;
+        padding-bottom: 55px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .hero-features {
+        gap: 20px;
+        margin-top: 45px;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .service-card {
+        height: 220px;
+      }
+
+      .service-card h3 {
+        font-size: 17px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .about-image {
+        height: 330px;
+      }
+
+      .about-text h2,
+      .contact h2 {
+        font-size: 34px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card img {
+        height: 240px;
+      }
+
+      .area h2 {
+        font-size: 32px;
+      }
+
+      .footer-inner {
+        text-align: center;
+        justify-content: center;
+      }
+
+      .whatsapp-float {
+        bottom: 15px;
+        right: 15px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENÜ -->
+  <header>
+    <div class="container navbar">
+
+      <a href="#anasayfa" class="logo">
+        <div class="logo-symbol">M</div>
+        <div>
+          <div class="logo-name">MİHENK</div>
+          <div class="logo-sub">YAPI & DEKORASYON</div>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#projeler">Projelerimiz</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+
+      <a href="#iletisim" class="nav-cta">Teklif Alın ↗</a>
+    </div>
+  </header>
+
+  <!-- ANA SAYFA -->
+  <main>
+    <section class="hero" id="anasayfa">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="eyebrow">MİHENK YAPI & DEKORASYON</div>
+
+          <h1>
+            Kalite işimiz,<br>
+            <span>ustalık imzamız.</span>
+          </h1>
+
+          <p>
+            Hayallerinizdeki yaşam alanları için
+            özenli işçilik ve profesyonel uygulamalar
+            sunuyoruz.
+          </p>
+
+          <a href="#projeler" class="primary-btn">
+            Projelerimizi Keşfedin&nbsp; →
+          </a>
+
+          <div class="hero-features">
+            <div class="hero-feature">
+              <strong>01</strong>
+              <span>Üstün Kalite</span>
+            </div>
+
+            <div class="hero-feature">
+              <strong>02</strong>
+              <span>Özenli İşçilik</span>
+            </div>
+
+            <div class="hero-feature">
+              <strong>03</strong>
+              <span>Güvenilir Hizmet</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HİZMETLER -->
+    <section class="services" id="hizmetler">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">HİZMETLERİMİZ</div>
+          <h2>Yaşam Alanlarınıza Değer Katıyoruz</h2>
+          <p>Her ayrıntıda kaliteyi ve ustalığı ön planda tutuyoruz.</p>
+        </div>
+
+        <div class="service-grid">
+
+          <a href="#iletisim" class="service-card">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85" alt="Parke uygulaması">
+            <h3>Parke Uygulamaları</h3>
+          </a>
+
+          <a href="#iletisim" class="service-card">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=85" alt="Süpürgelik uygulaması">
+            <h3>Süpürgelik Çözümleri</h3>
+          </a>
+
+          <a href="#iletisim" class="service-card">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=85" alt="Mobilya uygulaması">
+            <h3>Mobilya Uygulamaları</h3>
+          </a>
+
+          <a href="#iletisim" class="service-card">
+            <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=700&q=85" alt="Dekorasyon">
+            <h3>Dekorasyon Hizmetleri</h3>
+          </a>
+
+          <a href="#iletisim" class="service-card">
+            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=700&q=85" alt="Tadilat uygulaması">
+            <h3>Tadilat Uygulamaları</h3>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HAKKIMIZDA -->
+    <section class="about" id="hakkimizda">
+      <div class="container about-grid">
+
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=90" alt="Modern yaşam alanı">
+        </div>
+
+        <div class="about-text">
+          <div class="eyebrow">BİZ KİMİZ?</div>
+
+          <h2>Detaylarda Saklı Bir Ustalık Anlayışı</h2>
+
+          <p>
+            MİHENK Yapı & Dekorasyon olarak yaşam alanlarınıza
+            değer katmayı hedefliyoruz. Her projede işçiliğe,
+            malzeme seçimine ve detaylara önem veriyoruz.
+          </p>
+
+          <p>
+            Parke ve süpürgelik uygulamalarından mobilya ve
+            dekorasyon çalışmalarına kadar farklı ihtiyaçlar
+            için titizlikle çalışıyoruz.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">✓ Özenli Uygulama</div>
+            <div class="about-point">✓ Detay Odaklı İşçilik</div>
+            <div class="about-point">✓ Estetik Çözümler</div>
+            <div class="about-point">✓ Müşteri Memnuniyeti</div>
+          </div>
+
+          <a href="#iletisim" class="primary-btn">Bizimle İletişime Geçin →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJELER -->
+    <section class="projects" id="projeler">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">ÇALIŞMALARIMIZ</div>
+          <h2>İşimiz Kendini Göstersin</h2>
+          <p>Gerçek projelerimizden fotoğrafları burada sergileyeceğiz.</p>
+        </div>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Yaşam alanı projesi">
+            <div class="project-info">
+              <span>Parke Uygulaması</span>
+              <h3>Yaşam Alanları</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="İç mekân projesi">
+            <div class="project-info">
+              <span>İç Mekân</span>
+              <h3>Modern Dokunuşlar</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Dekorasyon projesi">
+            <div class="project-info">
+              <span>Dekorasyon</span>
+              <h3>Şık Yaşam Alanları</h3>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HİZMET BÖLGELERİ -->
+    <section class="area">
+      <div class="container">
+
+        <div class="eyebrow">HİZMET BÖLGELERİMİZ</div>
+        <h2>Size Yakın, İşinize Değer</h2>
+
+        <p>
+          Darıca, Gebze ve Tuzla çevresindeki
+          projeleriniz için bizimle iletişime geçebilirsiniz.
+        </p>
+
+        <div class="area-list">
+          <span>DARICA</span>
+          <span>GEBZE</span>
+          <span>TUZLA</span>
+        </div>
+
+        <a href="#iletisim" class="primary-btn">Ücretsiz Keşif ve Teklif Alın →</a>
+
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section class="contact" id="iletisim">
+      <div class="container contact-grid">
+
+        <div>
+          <div class="eyebrow">İLETİŞİM</div>
+          <h2>Projenizi Birlikte Hayata Geçirelim</h2>
+
+          <p>
+            Yapmayı düşündüğünüz uygulama hakkında bize bilgi verin.
+            İhtiyacınızı dinleyelim ve birlikte değerlendirelim.
+          </p>
+
+          <div class="contact-detail">📍 Darıca • Gebze • Tuzla</div>
+          <div class="contact-detail">✉️ Teklif ve bilgi için mesaj gönderin</div>
+          <div class="contact-detail">✦ MİHENK Yapı & Dekorasyon</div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <input type="text" id="name" placeholder="Adınız Soyadınız" required>
+          <input type="tel" id="phone" placeholder="Telefon Numaranız" required>
+          <input type="text" id="service" placeholder="İlgilendiğiniz Hizmet">
+          <textarea id="message" placeholder="Projeniz hakkında kısaca bilgi verin"></textarea>
+          <button type="submit" class="primary-btn">WhatsApp ile Teklif İsteyin →</button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>MİHENK</strong>
+        <p>YAPI & DEKORASYON</p>
+      </div>
+
+      <p>Kalite işimiz, ustalık imzamız.</p>
+
+      <p>© <span id="year"></span> MİHENK. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <a href="#iletisim" class="whatsapp-float">WhatsApp ↗</a>
+
+  <script>
+    // Mobil menü
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
+    });
+
+    // Menü bağlantısına basınca menüyü kapat
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    // Otomatik yıl
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // WhatsApp teklif formu
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      // BURAYA KENDİ WHATSAPP NUMARANIZI YAZIN.
+      // Örnek format: 905xxxxxxxxx
+      const whatsappNumber = "905XXXXXXXXX";
+
+      if (whatsappNumber.includes("X")) {
+        alert("Önce kod içerisindeki WhatsApp numarasını kendi numaranızla değiştirmelisiniz.");
+        return;
+      }
+
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value;
+
+      const text =
+        "Merhaba, MİHENK Yapı & Dekorasyon web sitesinden ulaşıyorum.\n\n" +
+        "Ad Soyad: " + name + "\n" +
+        "Telefon: " + phone + "\n" +
+        "Hizmet: " + service + "\n" +
+        "Proje Detayı: " + message;
+
+      const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text);
+
+      window.open(url, "_blank");
+    });
+  </script>
+
+</body>
+</html>
+
